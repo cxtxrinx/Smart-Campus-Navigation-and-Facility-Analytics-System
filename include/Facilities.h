@@ -12,16 +12,15 @@ struct Facility {
     string category;
     string buildingName;
 
- // default construct 
-    Facility() 
+    Facility()
     {
         facilityID = "";
         facilityName = "";
         category = "";
         buildingName = "";
     }
-// parameterized construct
-    Facility(string id, string facility, string cat, string building) {  
+
+    Facility(string id, string facility, string cat, string building) {
         
         facilityID = id;
         facilityName = facility;

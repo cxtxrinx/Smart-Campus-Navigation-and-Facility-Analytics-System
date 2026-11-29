@@ -5,7 +5,6 @@
 #include <vector>
 #include <list>
 #include "Facilities.h"
-
 using namespace std;
 
 class HashTable {
@@ -13,6 +12,7 @@ class HashTable {
 private:
 
     int tableSize;
+    int collisionCount;
     vector<list<Facility>> table;
     int hashFunction(const string& key);
 
@@ -21,6 +21,7 @@ public:
     HashTable(int size = 101);
     void insert(const Facility& facility);
     Facility* searchByID(const string& id);
+    int getCollisionCount() const;
 };
 
 #endif

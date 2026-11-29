@@ -17,15 +17,14 @@ private:
 
 public:
 
-//setters and getters 
     bool loadFacilities(const string& filename);
     void searchByID(const string& id);
     void searchByName(const string& name);
     void searchByCategory(const string& category);
 
 
-    void displayAllFacilities(); //display all facilities 
-    void categoryReport(); //report by category 
+    void displayAllFacilities();
+    void categoryReport();
 };
 
 #endif
