@@ -1,7 +1,4 @@
-
-
 #include "../include/CampusGraph.h"
-
 #include <iostream>
 #include <fstream>
 #include <queue>
@@ -24,8 +21,7 @@ static string trim(const string& value) {
 static string normalize(const string& value) {
     string result = trim(value);
 
-    transform(result.begin(), result.end(), result.begin(),
-        [](unsigned char c) {
+    transform(result.begin(), result.end(), result.begin(), [](unsigned char c) {
             return static_cast<char>(tolower(c));
         });
 
@@ -68,11 +64,12 @@ void CampusGraph::loadBuildings(const string& filename) {
 
         string reason;
 
-        if (name.find('|') != string::npos)
+        if (name.find('|') != string::npos){
             reason = "Invalid field count";
-        else if (findBuilding(name) != -1)
+        
+        } else if (findBuilding(name) != -1){
             reason = "Duplicate building";
-
+        }
         if (!reason.empty()) {
             rejected++;
             cout << "Warning: " << filename << " line " << lineNumber
@@ -85,8 +82,7 @@ void CampusGraph::loadBuildings(const string& filename) {
         accepted++;
     }
 
-    cout << filename << ": " << accepted << " accepted, "
-         << rejected << " rejected\n";
+    cout << filename << ": " << accepted << " accepted, " << rejected << " rejected\n";
 }
 
 // Undirected building connections.
@@ -108,9 +104,10 @@ void CampusGraph::loadConnections(const string& filename) {
         lineNumber++;
         string record = trim(line);
 
-        if (record.empty() || record[0] == '#')
+        if (record.empty() || record[0] == '#'){
             continue;
-
+        }
+        
         size_t separator = record.find('|');
         string reason;
         int a = -1;
@@ -128,15 +125,17 @@ void CampusGraph::loadConnections(const string& filename) {
             } else {
                 a = findBuilding(first);
                 b = findBuilding(second);
-
-                if (a == -1 || b == -1)
-                    reason = "Unknown building";
-                else if (a == b)
-                    reason = "Self-connection";
-                else if (find(adjacency[a].begin(),
-                              adjacency[a].end(), b) != adjacency[a].end())
-                    reason = "Duplicate connection";
             }
+
+            if (a == -1 || b == -1) {
+                reason = "Unknown building";
+            } else if (a == b) {
+                reason = "Self-connection";
+            } else if (find(adjacency[a].begin(),
+                adjacency[a].end(), b) != adjacency[a].end()) {
+                reason = "Duplicate connection";
+            }
+            `    
         }
 
         if (!reason.empty()) {
@@ -316,7 +315,7 @@ void CampusGraph::bfsReachable(const string& start) const {
          << buildings.size() << " buildings" << endl;
 }
 
-// Find the shortest path between two buildings using BFS.
+// Shortest path using BFS.
 void CampusGraph::shortestPath(
     const string& start,
     const string& destination
@@ -324,23 +323,23 @@ void CampusGraph::shortestPath(
     int startIndex = findBuilding(start);
     int destinationIndex = findBuilding(destination);
 
-    // Check that both buildings exist.
+    // Check building names.
     if (startIndex == -1) {
         cout << "Error: Unknown starting building: "
              << trim(start) << endl;
-        return;
     }
 
     if (destinationIndex == -1) {
         cout << "Error: Unknown destination building: "
              << trim(destination) << endl;
-        return;
     }
+
+    if (startIndex == -1 || destinationIndex == -1) return;
 
     // Same starting and destination building.
     if (startIndex == destinationIndex) {
-        cout << "Shortest path: " << buildings[startIndex] << endl;
-        cout << "Distance: 0 connections" << endl;
+        cout << "Shortest path:\n" << buildings[startIndex] << endl;
+        cout << "Number of connections: 0" << endl;
         return;
     }
 
@@ -351,27 +350,23 @@ void CampusGraph::shortestPath(
     visited[startIndex] = true;
     q.push(startIndex);
 
-    // BFS finds a shortest path in an unweighted graph.
+    // BFS with parent tracking.
     while (!q.empty()) {
         int current = q.front();
         q.pop();
+
+        if (current == destinationIndex) break;
 
         for (int neighbor : adjacency[current]) {
             if (!visited[neighbor]) {
                 visited[neighbor] = true;
                 parent[neighbor] = current;
-
-                if (neighbor == destinationIndex) {
-                    q = queue<int>();
-                    break;
-                }
-
                 q.push(neighbor);
             }
         }
     }
 
-    // Destination was never reached.
+    // No path.
     if (!visited[destinationIndex]) {
         cout << "No path exists between "
              << buildings[startIndex] << " and "
@@ -390,17 +385,11 @@ void CampusGraph::shortestPath(
 
     reverse(path.begin(), path.end());
 
-    cout << "Shortest path: ";
+    cout << "Shortest path:\n";
 
-    for (size_t i = 0; i < path.size(); i++) {
-        if (i > 0) {
-            cout << " -> ";
-        }
-
-        cout << buildings[path[i]];
+    for (int index : path) {
+        cout << buildings[index] << endl;
     }
 
-    cout << endl;
-    cout << "Distance: " << path.size() - 1
-         << " connections" << endl;
+    cout << "Number of connections: " << path.size() - 1 << endl;
 }
