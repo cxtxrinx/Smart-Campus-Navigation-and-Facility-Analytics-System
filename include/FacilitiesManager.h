@@ -25,6 +25,7 @@ public:
 
     void displayAllFacilities();
     void categoryReport();
+    void collisionTest();
 };
 
 #endif
