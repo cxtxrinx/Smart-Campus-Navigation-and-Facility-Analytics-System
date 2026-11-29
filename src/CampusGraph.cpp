@@ -125,17 +125,15 @@ void CampusGraph::loadConnections(const string& filename) {
             } else {
                 a = findBuilding(first);
                 b = findBuilding(second);
-            }
 
-            if (a == -1 || b == -1) {
-                reason = "Unknown building";
-            } else if (a == b) {
-                reason = "Self-connection";
-            } else if (find(adjacency[a].begin(),
-                adjacency[a].end(), b) != adjacency[a].end()) {
-                reason = "Duplicate connection";
+                if (a == -1 || b == -1) {
+                    reason = "Unknown building";
+                } else if (a == b) {
+                    reason = "Self-connection";
+                } else if (find(adjacency[a].begin() adjacency[a].end(), b) != adjacency[a].end()) {
+                    reason = "Duplicate connection";
+                }
             }
-            `    
         }
 
         if (!reason.empty()) {
