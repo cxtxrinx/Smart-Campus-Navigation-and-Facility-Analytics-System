@@ -1,10 +1,14 @@
 Member B - Catarina Antonio
 
-I implemented the campus graph using an adjacency list to represent buildings and their
-connections. I also developed functions to load and validate building and connection
-data, display the graph, and calculate building degrees and total connections. Did BFS
-using a queue and visited structure to display reachable buildings and their distances.
-Lastly, I created graph tests for connected, isolated, and unknown buildings.
+I implemented the campus graph using an adjacency list to represent buildings and their 
+connections. I also developed functions to load and validate building and connection data, 
+display the graph, and calculate building degrees and total connections. I implemented BFS using 
+a queue and visited structure to display reachable buildings and their distances. I implemented 
+the shortest path function using BFS and parent tracking to find the shortest route between two buildings.
+I also developed the campus connectivity report to identify buildings with the highest degree, isolated 
+buildings, and the number of connected components. Lastly, I corrected the shortest path output to display 
+each building on a separate line according to the project requirements.
+
 
 
 Member C - Daniela Cortez
@@ -27,6 +31,12 @@ Working on the department tree helped me get a better understanding of how trees
 
 One thing I had to pay attention to was making sure everything worked with different tree sizes. I tested the regular department tree, an empty tree, and a tree with only the root department. I also added a destructor so the tree nodes are properly deleted when the program is finished. Overall, I learned more about using trees, queues, and recursion in C++.
 
+Member B - Catarina Antonio: Reflection
+
+Working on the campus graph helped me better understand how graphs work and how buildings can be represented using an adjacency list. I worked on loading and validating data, BFS reachability, finding the shortest path, and creating the connectivity report.
+
+One thing I had to fix was how the shortest path was displayed, making sure each building appeared on a separate line. Overall, I learned more about using graphs, queues, and BFS in C++.
+
 Code Review - Member B: Catarina Antonio
 
 I reviewed Catarina's campus graph code. I looked at how she used an adjacency list to connect buildings, how the program loads the building and connection files, and how BFS and shortest paths work.
@@ -34,3 +44,11 @@ I reviewed Catarina's campus graph code. I looked at how she used an adjacency l
 I also ran the graph tests. The graph loaded all seven buildings and six connections correctly. BFS found the buildings connected to the starting building, and the shortest-path tests returned the expected paths and distances. The connectivity report also correctly identified the Observatory as isolated and counted two connected components.
 
 Overall, the graph code worked as expected in the tests I ran, and I did not find any major problems.
+
+Code Review - Member A: Lucy Naggayi
+
+I reviewed Member A's facility management and hash table code. I looked at how the custom hash function calculates the index of each facility ID and how separate chaining is used to handle collisions.
+
+I also reviewed how the program loads facility data, searches for facilities by ID, name, and category, and generates the facility category report.
+
+Overall, reviewing the code helped me better understand how hash tables work and how they can make searching for information more efficient.
