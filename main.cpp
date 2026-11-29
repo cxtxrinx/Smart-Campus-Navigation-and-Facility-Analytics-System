@@ -63,19 +63,21 @@ void displayMenu() {
     cout << "========================================\n";
 }
 
-int main() {
+int main(int argc, char* argv[]) {
     // Create system components.
     FacilityManager facilitiesManager;
     CampusGraph campusGraph;
     DepartmentTree departmentTree;
 
     cout << "Loading Smart Campus Navigation System...\n\n";
+    // Select data directory.
+    string dataDir = (argc > 1) ? argv[1] : "data";
 
-    // Load project data.
-    campusGraph.loadBuildings("data/buildings.txt");
-    campusGraph.loadConnections("data/connections.txt");
-    facilitiesManager.loadFacilities("data/facilities.txt");
-    departmentTree.loadDepartments("data/departments.txt");
+    // Load data.
+    campusGraph.loadBuildings(dataDir + "/buildings.txt");
+    campusGraph.loadConnections(dataDir + "/connections.txt");
+    facilitiesManager.loadFacilities(dataDir + "/facilities.txt");
+    departmentTree.loadDepartments(dataDir + "/departments.txt");
 
     cout << "\nSmart Campus Navigation System loaded.\n";
 
