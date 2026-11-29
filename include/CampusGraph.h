@@ -29,9 +29,6 @@ public:
 
     void bfsReachable(const string& start) const;
     void shortestPath(const string& start, const string& destination) const;
-
-	void shortestPath(const string& start, const string& destination) const;
-	void connectivityReport() const;
 };
 
 #endif
