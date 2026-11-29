@@ -1,6 +1,6 @@
 # Smart Campus Navigation and Facility Analytics System
 
-**Project 2 - Milestone 1**
+**Project 2 - Final Submission**
 
 ## Project Overview
 
@@ -13,24 +13,28 @@ Users can look up facilities, view reports, find paths between buildings, and ad
 ### 1. Custom Hash Table
 
 - Stores facility information using facility IDs.
-- Allows users to search for facilities.
+- Uses a vector of lists with 101 buckets.
+- Calculates the hash using `hash = hash * 31 + character`.
+- Calculates the bucket index using `hash % tableSize`.
+- Uses separate chaining to handle collisions.
 - Keeps track of hash table collisions.
+- Allows users to search for facilities by ID.
 
 ### 2. Campus Graph
 
-- Stores campus buildings and the connections between them.
+- Stores campus buildings and their connections using an undirected and unweighted graph.
 - Uses an adjacency list to keep track of which buildings are connected.
 - Displays the campus graph and its statistics.
-- Uses BFS to find which buildings can be reached from a starting building.
-- Finds the shortest path between two buildings.
-- Reports graph connectivity, isolated buildings, and connected components.
+- Uses BFS to find reachable buildings and their distances.
+- Uses BFS and parent tracking to find the shortest path between two buildings.
+- Reports graph connectivity, buildings with the highest degree, isolated buildings, and connected components.
 
 ### 3. Department Tree
 
-- Stores the university's department structure.
+- Stores the university's department structure using a general tree.
 - Allows users to add and search for departments.
 - Displays departments using preorder, postorder, and level-order traversal.
-- Shows the total number of departments, leaves, and the tree height.
+- Shows the total number of departments, leaves, and tree height.
 - Includes a destructor to free the memory used by the tree.
 
 ## Application Features
@@ -44,9 +48,10 @@ Users can look up facilities, view reports, find paths between buildings, and ad
 - Uses BFS to find reachable buildings.
 - Finds the shortest path between buildings.
 - Allows users to add and search for departments.
-- Displays the department tree in three different traversal orders.
+- Displays the department hierarchy and three different traversal orders.
 - Shows department tree statistics.
-- Checks for invalid input, duplicate records, and missing references.
+- Includes validation for invalid input and records.
+- Supports custom data directories for testing.
 
 ## Main Menu
 
@@ -73,62 +78,80 @@ The program provides the following options:
 
 ## Project File Structure
 
-   text
-Smart-Campus-Navigation-and-Facility-Analytics-System/
-|
-|-- data/
-|   |-- buildings.txt
-|   |-- connections.txt
-|   |-- facilities.txt
-|   |-- departments.txt
-|
-|-- include/
-|   |-- CampusGraph.h
-|   |-- DepartmentTree.h
-|   |-- Facilities.h
-|   |-- FacilitiesManager.h
-|   |-- HashTable.h
-|
-|-- src/
-|   |-- CampusGraph.cpp
-|   |-- DepartmentTree.cpp
-|   |-- FacilitiesManager.cpp
-|   |-- HashTable.cpp
-|
-|-- tests/
-|   |-- CampusGraphTest.cpp
-|   |-- DepartmentTreeEdgeTest.cpp
-|   |-- DepartmentTreeTest.cpp
-|   |-- FacilitiesTest.cpp
-|
-|-- testdata/
-|   |-- CONTRIBUTIONS.txt
-|   |-- design_document.txt
-|   |-- README.txt
-|
-|-- main.cpp
-|-- README.md
-|-- test_results.txt
-|-- .gitignore
-
+    Smart-Campus-Navigation-and-Facility-Analytics-System/
+    |
+    |-- data/
+    |   |-- buildings.txt
+    |   |-- connections.txt
+    |   |-- facilities.txt
+    |   |-- departments.txt
+    |
+    |-- include/
+    |   |-- CampusGraph.h
+    |   |-- DepartmentTree.h
+    |   |-- Facilities.h
+    |   |-- FacilitiesManager.h
+    |   |-- HashTable.h
+    |
+    |-- src/
+    |   |-- CampusGraph.cpp
+    |   |-- DepartmentTree.cpp
+    |   |-- FacilitiesManager.cpp
+    |   |-- HashTable.cpp
+    |
+    |-- tests/
+    |   |-- CampusGraphTest.cpp
+    |   |-- DepartmentTreeEdgeTest.cpp
+    |   |-- DepartmentTreeTest.cpp
+    |   |-- FacilitiesTest.cpp
+    |
+    |-- testdata/
+    |   |-- CONTRIBUTIONS.txt
+    |   |-- design_document.txt
+    |   |-- README.txt
+    |
+    |-- main.cpp
+    |-- README.md
+    |-- test_results.txt
+    |-- .gitignore
 
 ## Compilation and Execution
 
-The project is written in C++ and can be compiled using g++.
+The project is written in C++17 and can be compiled using g++.
+
+### Linux, Mac, and UNT CSE CELL Server
 
 From the main project folder, run:
 
-   bash
-g++ -Wall -Wextra -g -Iinclude main.cpp src/*.cpp -o SmartCampus.exe
+    g++ -std=c++17 -Wall -Wextra -g -Iinclude main.cpp src/*.cpp -o campus
 
+To start the program:
+
+    ./campus
+
+### Windows
+
+To compile the program:
+
+    g++ -std=c++17 -Wall -Wextra -g -Iinclude main.cpp src/*.cpp -o SmartCampus.exe
 
 To start the program in PowerShell:
 
-  powershell
-.\SmartCampus.exe
+    .\SmartCampus.exe
 
+### Custom Data Directory
 
-The program loads its information from the text files in the `data/` folder.
+The program loads its information from the `data/` folder by default. A different data directory can also be provided when running the program.
+
+Linux or Mac:
+
+    ./campus testdata/case1
+
+Windows:
+
+    .\SmartCampus.exe testdata/case1
+
+The custom directory must exist and contain the four required data files.
 
 ## Testing
 
@@ -136,40 +159,18 @@ We created separate test files to check the facility manager, campus graph, and 
 
 The tests can be compiled from the main project folder using the following commands.
 
-**Campus Graph**
+### Campus Graph
 
-   bash
-g++ -Wall -Wextra -g -Iinclude src/CampusGraph.cpp tests/CampusGraphTest.cpp -o CampusGraphTest.exe
+    g++ -std=c++17 -Wall -Wextra -g -Iinclude src/CampusGraph.cpp tests/CampusGraphTest.cpp -o CampusGraphTest
 
+    ./CampusGraphTest
 
-**Department Tree**
+### Department Tree
 
-   bash
-g++ -Wall -Wextra -g -Iinclude src/DepartmentTree.cpp tests/DepartmentTreeTest.cpp -o DepartmentTreeTest.exe
+    g++ -std=c++17 -Wall -Wextra -g -Iinclude src/DepartmentTree.cpp tests/DepartmentTreeTest.cpp -o DepartmentTreeTest
 
+    ./DepartmentTreeTest
 
-**Department Tree Edge Cases**
+### Department Tree Edge Cases
 
-  bash
-g++ -Wall -Wextra -g -Iinclude src/DepartmentTree.cpp tests/DepartmentTreeEdgeTest.cpp -o DepartmentTreeEdgeTest.exe
-
-
-**Facilities**
-
-  bash
-g++ -Wall -Wextra -g -Iinclude src/FacilitiesManager.cpp src/HashTable.cpp tests/FacilitiesTest.cpp -o FacilitiesTest.exe
-
-
-The results from our testing are recorded in `test_results.txt`.
-
-## Team Contributions
-
-- **Member A - Lucy Naggayi:** Worked on the facility database, custom hash table, and facility ID searches.
-- **Member B - Catarina Antonio:** Worked on the campus graph, building connections, graph statistics, BFS, and graph testing.
-- **Member C - Daniela Cortez:** Worked on the department tree, adding and searching departments, tree traversals, and department statistics.
-
-## Additional Information
-
-The program gets its information from text files in the `data/` folder instead of having all the records built into the code. It also checks for problems such as invalid records, duplicate entries, missing files, and references to buildings or departments that do not exist.
-
-Our team worked on the project through GitHub, with each member responsible for developing and testing their assigned part.
+    g++ -std=c++17 -Wall -Wextra -g -Iinclude src/DepartmentTree.cpp tests/DepartmentTreeEdgeTest.cpp -o
