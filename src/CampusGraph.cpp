@@ -130,7 +130,7 @@ void CampusGraph::loadConnections(const string& filename) {
                     reason = "Unknown building";
                 } else if (a == b) {
                     reason = "Self-connection";
-                } else if (find(adjacency[a].begin() adjacency[a].end(), b) != adjacency[a].end()) {
+                } else if (find(adjacency[a].begin(), adjacency[a].end(), b) != adjacency[a].end()) {
                     reason = "Duplicate connection";
                 }
             }
