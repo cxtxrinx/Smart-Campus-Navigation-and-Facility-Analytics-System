@@ -33,6 +33,25 @@ static string normalizeID(const string& id) {
     return result;
 }
 
+//validate ID
+static bool isValidFacilityID(const string& id) {
+    if (id.length() != 5) {
+        return false;
+    }
+
+    if (id[0] != 'F') {
+        return false;
+    }
+
+    for (size_t i = 1; i < id.length(); i++) {
+        if (!isdigit(static_cast<unsigned char>(id[i]))) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 // Display one facility
 static void displayFacility(const Facility& facility) {
     cout << "\nID: " << facility.facilityID << endl;
@@ -83,9 +102,7 @@ bool FacilityManager::loadFacilities(const string& filename) {
             building.empty() || category.empty() ||
             getline(ss, extra, '|')) {
 
-            cout << "Warning: " << filename
-                 << " line " << lineNumber
-                 << ": Invalid facility record." << endl;
+            cout << "Warning: " << filename << " line " << lineNumber << ": Invalid facility record." << endl;
 
             rejected++;
             continue;
@@ -99,9 +116,7 @@ bool FacilityManager::loadFacilities(const string& filename) {
         if (id.empty() || name.empty() ||
             building.empty() || category.empty()) {
 
-            cout << "Warning: " << filename
-                 << " line " << lineNumber
-                 << ": Empty facility field." << endl;
+            cout << "Warning: " << filename << " line " << lineNumber << ": Empty facility field." << endl;
 
             rejected++;
             continue;
@@ -109,9 +124,7 @@ bool FacilityManager::loadFacilities(const string& filename) {
 
         // Reject duplicate IDs
         if (facilityTable.searchByID(id) != nullptr) {
-            cout << "Warning: " << filename
-                 << " line " << lineNumber
-                 << ": Duplicate facility ID." << endl;
+            cout << "Warning: " << filename << " line " << lineNumber << ": Duplicate facility ID." << endl;
 
             rejected++;
             continue;
@@ -127,12 +140,11 @@ bool FacilityManager::loadFacilities(const string& filename) {
 
     file.close();
 
-    cout << filename << ": " << accepted
-        << " accepted, " << rejected << " rejected." << endl;
-
-    cout << "Hash table collisions: "
-        << facilityTable.getCollisionCount() << endl;
-
+    cout << filename << ": " << accepted << " accepted, " << rejected << " rejected." << endl;
+    cout << "Capacity: " << facilityTable.getTableSize() << endl;
+    cout << "Entries: " << facilityTable.getEntryCount() << endl;
+    cout << "Collisions: " << facilityTable.getCollisionCount() << endl;
+    
     return true;
 }
 
@@ -210,4 +222,12 @@ void FacilityManager::categoryReport() {
     for (const auto& item : report) {
         cout << item.first << ": " << item.second << endl;
     }
+}
+
+// collision test
+void FacilityManager::collisionTest() {
+    cout << "\n===== COLLISION TEST =====\n";
+    cout << "Capacity: " << facilityTable.getTableSize() << endl;
+    cout << "Entries: " << facilityTable.getEntryCount() << endl;
+    cout << "Collisions: " << facilityTable.getCollisionCount() << endl;
 }
