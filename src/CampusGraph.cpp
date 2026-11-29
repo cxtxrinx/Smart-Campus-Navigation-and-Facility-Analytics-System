@@ -1,3 +1,5 @@
+// Catarina Antonio
+// Campus graph and navigation system
 #include "../include/CampusGraph.h"
 #include <iostream>
 #include <fstream>
