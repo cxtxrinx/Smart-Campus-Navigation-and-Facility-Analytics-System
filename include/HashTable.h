@@ -22,6 +22,8 @@ public:
     void insert(const Facility& facility);
     Facility* searchByID(const string& id);
     int getCollisionCount() const;
+    int getEntryCount() const;
+    int getTableSize() const;
 };
 
 #endif
