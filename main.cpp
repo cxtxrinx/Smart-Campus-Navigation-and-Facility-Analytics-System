@@ -170,15 +170,15 @@ int main() {
             cout << "Enter destination building: ";
             getline(cin, destination);
 
-            if (start.empty() || destination.empty()) {
-                cout << "Building names cannot be blank.\n";
+            if (start.find_first_not_of(" \t\r\n") == string::npos || destination.find_first_not_of(" \t\r\n") == string::npos) {
+                cout << "Error: Building name cannot be empty."
+                 << endl;
             }
             else {
-                campusGraph.shortestPath(start, destination);
+                graph.shortestPath(start, destination);
             }
             break;
         }
-
         case 9: {
             string name;
             string parent;
