@@ -175,7 +175,7 @@ int main() {
                  << endl;
             }
             else {
-                graph.shortestPath(start, destination);
+                campusGraph.shortestPath(start, destination);
             }
             break;
         }
