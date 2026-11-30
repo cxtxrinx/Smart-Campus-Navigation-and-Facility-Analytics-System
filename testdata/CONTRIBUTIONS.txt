@@ -56,5 +56,6 @@ I also reviewed how the program loads facility data, searches for facilities by 
 Overall, reviewing the code helped me better understand how hash tables work and how they can make searching for information more efficient.
 
 Code Review - Member C: Daniela Cortez
-
+I reviewed Daniela's department tree code. I checked how departments were organized using parent-child relationships, how data was loaded and validated, and how the search and traversal functions worked.
+I also tested the department statistics functions, including counting departments, identifying leaf departments, and calculating tree height. The tree produced the expected results.
 
