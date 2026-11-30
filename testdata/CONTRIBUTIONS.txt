@@ -21,7 +21,7 @@ and calculate the height of the tree.
 
 
 Member A - Lucy Naggayi
-I implemented Facilities records: loading facility data, searching by ID, name and category,
+I implemented Facilities records: loading facility data, validating records, searching by ID, name and category,
 displaying the data and generating the facility category report.
 I also created a custom hash table used to search through the data and created functions to handle collisions.
 
@@ -37,6 +37,10 @@ Working on the campus graph helped me better understand how graphs work and how 
 
 One thing I had to fix was how the shortest path was displayed, making sure each building appeared on a separate line. Overall, I learned more about using graphs, queues, and BFS in C++.
 
+Member A - Lucy Naggayi: Reflection 
+Working on the facility management component helped me better understand how hash tables can be used to search efficiently. I worked on loading facility data, validating records, searching for facilities by ID, name, and category, displaying facility information, and generating the facility category report.
+I also implemented the custom hash table and handling collisions. While testing, I reviewed how facilities were inserted and searched within the hash table and made corrections to improve validation and reporting. Overall, I learned more about data organization, hashing techniques, collision handling, and better searching methods in C++.
+
 Code Review - Member B: Catarina Antonio
 
 I reviewed Catarina's campus graph code. I looked at how she used an adjacency list to connect buildings, how the program loads the building and connection files, and how BFS and shortest paths work.
@@ -48,7 +52,9 @@ Overall, the graph code worked as expected in the tests I ran, and I did not fin
 Code Review - Member A: Lucy Naggayi
 
 I reviewed Member A's facility management and hash table code. I looked at how the custom hash function calculates the index of each facility ID and how separate chaining is used to handle collisions.
-
 I also reviewed how the program loads facility data, searches for facilities by ID, name, and category, and generates the facility category report.
-
 Overall, reviewing the code helped me better understand how hash tables work and how they can make searching for information more efficient.
+
+Code Review - Member C: Daniela Cortez
+
+
