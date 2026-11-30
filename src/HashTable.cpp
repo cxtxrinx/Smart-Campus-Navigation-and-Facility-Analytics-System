@@ -6,6 +6,7 @@ HashTable::HashTable(int size) {
 
     tableSize = size;
     collisionCount = 0;
+     entryCount = 0;
     table.resize(tableSize);
 }
 
@@ -31,6 +32,7 @@ void HashTable::insert(const Facility& facility)
     }
 
     table[index].push_back(facility);
+    entryCount++;
 }
 Facility* HashTable::searchByID(const string& id)
 {
@@ -46,7 +48,14 @@ Facility* HashTable::searchByID(const string& id)
     return nullptr;
 }
 
-int HashTable::getCollisionCount() const
-{
+int HashTable::getCollisionCount() const {
     return collisionCount;
+}
+
+int HashTable::getEntryCount() const {
+    return entryCount;
+}
+
+int HashTable::getTableSize() const {
+    return tableSize;
 }
