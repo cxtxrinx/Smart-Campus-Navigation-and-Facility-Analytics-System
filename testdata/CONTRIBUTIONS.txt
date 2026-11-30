@@ -21,9 +21,9 @@ and calculate the height of the tree.
 
 
 Member A - Lucy Naggayi
-
-I worked on Facilities records: loading, searching and displaying them and I also created a custom hash table.
-
+I implemented Facilities records: loading facility data, searching by ID, name and category,
+displaying the data and generating the facility category report.
+I also created a custom hash table used to search through the data and created functions to handle collisions.
 
 Member C - Daniela Cortez: Reflection
 
